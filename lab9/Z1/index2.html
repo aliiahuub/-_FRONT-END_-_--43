@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Способ 2 — JS внутри тега script</title>
+</head>
+<body>
+
+  <h2 id="header">Кликни на заголовок</h2>
+  <ul id="list"></ul>
+  <button id="btn">Добавить элемент</button>
+
+  <!-- Internal script: код внутри HTML-файла -->
+  <script>
+    let count = 0;
+
+    document.getElementById('header')
+      .addEventListener('click', function() {
+        this.style.color = 'purple';
+        this.textContent = 'Заголовок изменён!';
+      });
+
+    document.getElementById('btn')
+      .addEventListener('click', function() {
+        count++;
+        const li = document.createElement('li');
+        li.textContent = `Элемент №${count}`;
+        document.getElementById('list').appendChild(li);
+      });
+  </script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Способ 1 — JS прямо в HTML-атрибуте</title>
+</head>
+<body>
+
+  <!-- JS написан прямо в атрибуте onclick -->
+  <button onclick="alert('Привет! Это inline JS')">
+    Нажми меня
+  </button>
+
+  <p onmouseover="this.style.color='red'"
+     onmouseout="this.style.color=''">
+    Наведи курсор — текст покраснеет
+  </p>
+
+  <input type="text"
+         onchange="document.getElementById('out').textContent = this.value"
+         placeholder="Введи текст">
+  <p id="out"></p>
+
+</body>
+</html>

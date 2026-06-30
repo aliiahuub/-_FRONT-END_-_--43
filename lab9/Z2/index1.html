@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Операторы JavaScript</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #fff;
+      color: #000;
+      padding: 20px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 22px;
+      margin-bottom: 24px;
+    }
+
+    h2 {
+      font-size: 16px;
+      background: #f0f0f0;
+      padding: 8px 12px;
+      border-left: 4px solid #333;
+      margin: 0 0 10px 0;
+    }
+
+    .block {
+      border: 1px solid #ccc;
+      margin-bottom: 20px;
+      padding: 14px;
+    }
+
+    p {
+      font-size: 13px;
+      color: #444;
+      margin-bottom: 10px;
+    }
+
+    pre {
+      background: #f5f5f5;
+      border: 1px solid #ddd;
+      padding: 12px;
+      font-size: 13px;
+      font-family: 'Courier New', monospace;
+      overflow-x: auto;
+      line-height: 1.6;
+      margin-bottom: 12px;
+    }
+
+    label {
+      font-size: 13px;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    input[type="number"] {
+      padding: 5px 8px;
+      font-size: 13px;
+      border: 1px solid #aaa;
+      width: 120px;
+      margin-bottom: 8px;
+    }
+
+    button {
+      padding: 6px 14px;
+      font-size: 13px;
+      background: #333;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      margin-right: 6px;
+      margin-bottom: 6px;
+    }
+
+    button:hover { background: #555; }
+
+    .result {
+      margin-top: 8px;
+      padding: 8px 12px;
+      background: #f9f9f9;
+      border: 1px solid #ddd;
+      font-size: 13px;
+      font-family: 'Courier New', monospace;
+      white-space: pre-wrap;
+      min-height: 32px;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Операторы JavaScript</h1>
+
+<!-- IF -->
+<div class="block">
+  <h2>1. Оператор if / else if / else</h2>
+  <p>Выполняет блок кода, если условие истинно. <b>else if</b> проверяет дополнительные условия, <b>else</b> — запасной блок.</p>
+  <pre>function getGrade(score) {
+  if (score >= 90) {
+    return 'Отлично (A)';
+  } else if (score >= 75) {
+    return 'Хорошо (B)';
+  } else if (score >= 60) {
+    return 'Удовлетворительно (C)';
+  } else {
+    return 'Неудовлетворительно (F)';
+  }
+}
+
+function checkEven(n) {
+  if (n % 2 === 0) {
+    return n + ' — чётное';
+  } else {
+    return n + ' — нечётное';
+  }
+}</pre>
+  <label>Введите балл (0–100):</label>
+  <input type="number" id="if-score" value="82" min="0" max="100">
+  <br>
+  <button onclick="runIf()">Определить оценку</button>
+  <button onclick="runIfEven()">Чётность числа</button>
+  <div class="result" id="if-result">—</div>
+</div>
+
+<!-- SWITCH -->
+<div class="block">
+  <h2>2. Оператор switch</h2>
+  <p>Сравнивает значение с вариантами <b>case</b>. Оператор <b>break</b> завершает блок, <b>default</b> — запасной случай.</p>
+  <pre>function getDayName(n) {
+  switch (n) {
+    case 1: return 'Понедельник';
+    case 2: return 'Вторник';
+    case 3: return 'Среда';
+    case 4: return 'Четверг';
+    case 5: return 'Пятница';
+    case 6: return 'Суббота';
+    case 7: return 'Воскресенье';
+    default: return 'Неверный номер';
+  }
+}
+
+function getSeason(month) {
+  switch (month) {
+    case 12: case 1: case 2: return 'Зима';
+    case 3:  case 4: case 5: return 'Весна';
+    case 6:  case 7: case 8: return 'Лето';
+    case 9: case 10: case 11: return 'Осень';
+    default: return 'Неверный месяц';
+  }
+}</pre>
+  <label>Номер дня (1–7):</label>
+  <input type="number" id="sw-day" value="3" min="1" max="7">
+  <button onclick="runSwitch()">День недели</button>
+  <br>
+  <label>Номер месяца (1–12):</label>
+  <input type="number" id="sw-month" value="6" min="1" max="12">
+  <button onclick="runSeason()">Время года</button>
+  <div class="result" id="sw-result">—</div>
+</div>
+
+<!-- FOR -->
+<div class="block">
+  <h2>3. Цикл for</h2>
+  <p>Используется, когда известно число итераций. Содержит: инициализацию, условие, шаг. Вариант <b>for...of</b> перебирает элементы массива.</p>
+  <pre>// Сумма чисел от 1 до N
+function sumTo(n) {
+  let sum = 0;
+  for (let i = 1; i <= n; i++) {
+    sum += i;
+  }
+  return sum;
+}
+
+// Таблица умножения
+function multiTable(n) {
+  let result = '';
+  for (let i = 1; i <= 10; i++) {
+    result += n + ' x ' + i + ' = ' + (n * i) + '\n';
+  }
+  return result;
+}
+
+// for...of — перебор массива
+function listFruits() {
+  const fruits = ['Яблоко', 'Банан', 'Вишня', 'Манго'];
+  let out = '';
+  for (const f of fruits) {
+    out += '• ' + f + '\n';
+  }
+  return out;
+}</pre>
+  <label>Сумма от 1 до N:</label>
+  <input type="number" id="for-sum" value="10" min="1">
+  <button onclick="runForSum()">Сумма</button>
+  <br>
+  <label>Таблица умножения на:</label>
+  <input type="number" id="for-table" value="7" min="1" max="99">
+  <button onclick="runForTable()">Таблица</button>
+  <br>
+  <button onclick="runForOf()">Список фруктов (for...of)</button>
+  <div class="result" id="for-result">—</div>
+</div>
+
+<!-- WHILE -->
+<div class="block">
+  <h2>4. Цикл while</h2>
+  <p>Выполняет блок пока условие истинно. Проверка — <b>до</b> каждой итерации. Если условие ложно с самого начала — тело не выполнится.</p>
+  <pre>// Обратный отсчёт
+function countdown(start) {
+  let n = start;
+  let out = '';
+  while (n > 0) {
+    out += n + ' ';
+    n--;
+  }
+  return out + 'Пуск!';
+}
+
+// Степени 2 до предела
+function powerOf2(limit) {
+  let p = 1;
+  let steps = [];
+  while (p <= limit) {
+    steps.push(p);
+    p *= 2;
+  }
+  return steps.join(' -> ');
+}
+
+// Сумма цифр числа
+function digitSum(n) {
+  let sum = 0;
+  let tmp = Math.abs(n);
+  while (tmp > 0) {
+    sum += tmp % 10;
+    tmp = Math.floor(tmp / 10);
+  }
+  return sum;
+}</pre>
+  <label>Обратный отсчёт от:</label>
+  <input type="number" id="wh-count" value="5" min="1" max="20">
+  <button onclick="runWhileCountdown()">Старт</button>
+  <br>
+  <label>Степени 2 до числа:</label>
+  <input type="number" id="wh-pow" value="100" min="1">
+  <button onclick="runWhilePow()">Степени</button>
+  <br>
+  <label>Сумма цифр числа:</label>
+  <input type="number" id="wh-digit" value="12345">
+  <button onclick="runWhileDigit()">Сумма цифр</button>
+  <div class="result" id="wh-result">—</div>
+</div>
+
+<!-- DO...WHILE -->
+<div class="block">
+  <h2>5. Цикл do...while</h2>
+  <p>Тело цикла выполняется <b>хотя бы один раз</b>, затем проверяется условие.</p>
+  <pre>// Гипотеза Коллатца (3n+1)
+function collatz(n) {
+  let steps = [n];
+  do {
+    if (n % 2 === 0) {
+      n = n / 2;
+    } else {
+      n = 3 * n + 1;
+    }
+    steps.push(n);
+  } while (n !== 1);
+  return steps.join(' -> ');
+}
+
+// Факториал
+function factorial(n) {
+  let result = 1;
+  let i = 1;
+  do {
+    result *= i;
+    i++;
+  } while (i <= n);
+  return result;
+}
+
+// Сумма чётных от 2 до max
+function evenSum(max) {
+  let sum = 0, i = 2;
+  do {
+    sum += i;
+    i += 2;
+  } while (i <= max);
+  return sum;
+}</pre>
+  <label>Коллатц, начало с:</label>
+  <input type="number" id="dw-collatz" value="6" min="1" max="50">
+  <button onclick="runDoCollatz()">Запустить</button>
+  <br>
+  <label>Факториал числа:</label>
+  <input type="number" id="dw-fact" value="7" min="0" max="15">
+  <button onclick="runDoFact()">n!</button>
+  <br>
+  <label>Сумма чётных от 2 до:</label>
+  <input type="number" id="dw-even" value="20" min="2">
+  <button onclick="runDoEven()">Считать</button>
+  <div class="result" id="dw-result">—</div>
+</div>
+
+<!-- BREAK / CONTINUE -->
+<div class="block">
+  <h2>6. Операторы break и continue</h2>
+  <p><b>break</b> — немедленно выходит из цикла. <b>continue</b> — пропускает текущую итерацию.</p>
+  <pre>// break — первый делитель числа
+function firstDivisor(n) {
+  for (let i = 2; i < n; i++) {
+    if (n % i === 0) {
+      return 'Первый делитель ' + n + ': ' + i;
+    }
+  }
+  return n + ' — простое число';
+}
+
+// continue — вывести только чётные
+function onlyEven(max) {
+  let out = '';
+  for (let i = 1; i <= max; i++) {
+    if (i % 2 !== 0) continue;
+    out += i + ' ';
+  }
+  return out.trim();
+}
+
+// break — остановиться на стоп-слове
+const arr = ['Яблоко', 'Банан', 'СТОП', 'Вишня', 'Манго'];
+let found = [];
+for (const item of arr) {
+  if (item === 'СТОП') break;
+  found.push(item);
+}
+// found = ['Яблоко', 'Банан']</pre>
+  <label>Первый делитель числа:</label>
+  <input type="number" id="br-div" value="36" min="2">
+  <button onclick="runBreakDiv()">Найти</button>
+  <br>
+  <label>Чётные от 1 до:</label>
+  <input type="number" id="br-even" value="20" min="2">
+  <button onclick="runContinueEven()">Только чётные</button>
+  <br>
+  <button onclick="runBreakList()">Стоп-слово (break)</button>
+  <div class="result" id="br-result">—</div>
+</div>
+
+<script>
+  function show(id, text) {
+    document.getElementById(id).textContent = text;
+  }
+
+  // IF
+  function runIf() {
+    const score = parseInt(document.getElementById('if-score').value);
+    if (isNaN(score) || score < 0 || score > 100) { show('if-result', 'Введите число от 0 до 100'); return; }
+    let grade;
+    if (score >= 90) { grade = 'Отлично (A)'; }
+    else if (score >= 75) { grade = 'Хорошо (B)'; }
+    else if (score >= 60) { grade = 'Удовлетворительно (C)'; }
+    else { grade = 'Неудовлетворительно (F)'; }
+    show('if-result', 'Балл: ' + score + ' → ' + grade);
+  }
+
+  function runIfEven() {
+    const n = parseInt(document.getElementById('if-score').value);
+    if (isNaN(n)) { show('if-result', 'Введите число'); return; }
+    show('if-result', n % 2 === 0 ? n + ' — чётное' : n + ' — нечётное');
+  }
+
+  // SWITCH
+  function runSwitch() {
+    const n = parseInt(document.getElementById('sw-day').value);
+    let d;
+    switch (n) {
+      case 1: d = 'Понедельник'; break;
+      case 2: d = 'Вторник'; break;
+      case 3: d = 'Среда'; break;
+      case 4: d = 'Четверг'; break;
+      case 5: d = 'Пятница'; break;
+      case 6: d = 'Суббота'; break;
+      case 7: d = 'Воскресенье'; break;
+      default: d = 'Неверный номер (1–7)';
+    }
+    show('sw-result', 'День ' + n + ' → ' + d);
+  }
+
+  function runSeason() {
+    const m = parseInt(document.getElementById('sw-month').value);
+    let s;
+    switch (m) {
+      case 12: case 1: case 2: s = 'Зима'; break;
+      case 3: case 4: case 5: s = 'Весна'; break;
+      case 6: case 7: case 8: s = 'Лето'; break;
+      case 9: case 10: case 11: s = 'Осень'; break;
+      default: s = 'Неверный номер (1–12)';
+    }
+    show('sw-result', 'Месяц ' + m + ' → ' + s);
+  }
+
+  // FOR
+  function runForSum() {
+    const n = parseInt(document.getElementById('for-sum').value);
+    if (isNaN(n) || n < 1) { show('for-result', 'Введите число >= 1'); return; }
+    let sum = 0;
+    for (let i = 1; i <= n; i++) sum += i;
+    show('for-result', 'Сумма от 1 до ' + n + ' = ' + sum);
+  }
+
+  function runForTable() {
+    const n = parseInt(document.getElementById('for-table').value);
+    if (isNaN(n) || n < 1) { show('for-result', 'Введите число >= 1'); return; }
+    let out = '';
+    for (let i = 1; i <= 10; i++) out += n + ' x ' + i + ' = ' + (n * i) + '\n';
+    show('for-result', out.trim());
+  }
+
+  function runForOf() {
+    const fruits = ['Яблоко', 'Банан', 'Вишня', 'Манго', 'Апельсин'];
+    let out = '';
+    for (const f of fruits) out += '• ' + f + '\n';
+    show('for-result', out.trim());
+  }
+
+  // WHILE
+  function runWhileCountdown() {
+    const start = parseInt(document.getElementById('wh-count').value);
+    if (isNaN(start) || start < 1) { show('wh-result', 'Введите число >= 1'); return; }
+    let n = start, out = '';
+    while (n > 0) { out += n + ' '; n--; }
+    show('wh-result', out.trim() + ' ... Пуск!');
+  }
+
+  function runWhilePow() {
+    const limit = parseInt(document.getElementById('wh-pow').value);
+    if (isNaN(limit) || limit < 1) { show('wh-result', 'Введите число >= 1'); return; }
+    let p = 1, steps = [];
+    while (p <= limit) { steps.push(p); p *= 2; }
+    show('wh-result', 'Степени 2 до ' + limit + ':\n' + steps.join(' -> '));
+  }
+
+  function runWhileDigit() {
+    const n = parseInt(document.getElementById('wh-digit').value);
+    if (isNaN(n)) { show('wh-result', 'Введите число'); return; }
+    let sum = 0, tmp = Math.abs(n);
+    if (tmp === 0) { show('wh-result', 'Сумма цифр 0 = 0'); return; }
+    while (tmp > 0) { sum += tmp % 10; tmp = Math.floor(tmp / 10); }
+    show('wh-result', 'Сумма цифр числа ' + n + ' = ' + sum);
+  }
+
+  // DO...WHILE
+  function runDoCollatz() {
+    let n = parseInt(document.getElementById('dw-collatz').value);
+    if (isNaN(n) || n < 1) { show('dw-result', 'Введите число >= 1'); return; }
+    if (n === 1) { show('dw-result', '1 (уже достигнуто)'); return; }
+    let steps = [n];
+    do {
+      n = n % 2 === 0 ? n / 2 : 3 * n + 1;
+      steps.push(n);
+    } while (n !== 1);
+    const text = steps.length > 20
+      ? steps.slice(0, 20).join(' -> ') + ' ... (' + steps.length + ' шагов)'
+      : steps.join(' -> ');
+    show('dw-result', text);
+  }
+
+  function runDoFact() {
+    const n = parseInt(document.getElementById('dw-fact').value);
+    if (isNaN(n) || n < 0) { show('dw-result', 'Введите число >= 0'); return; }
+    if (n === 0) { show('dw-result', '0! = 1'); return; }
+    let result = 1, i = 1;
+    do { result *= i; i++; } while (i <= n);
+    show('dw-result', n + '! = ' + result);
+  }
+
+  function runDoEven() {
+    const max = parseInt(document.getElementById('dw-even').value);
+    if (isNaN(max) || max < 2) { show('dw-result', 'Введите число >= 2'); return; }
+    let sum = 0, i = 2;
+    do { sum += i; i += 2; } while (i <= max);
+    show('dw-result', 'Сумма чётных от 2 до ' + max + ' = ' + sum);
+  }
+
+  // BREAK / CONTINUE
+  function runBreakDiv() {
+    const n = parseInt(document.getElementById('br-div').value);
+    if (isNaN(n) || n < 2) { show('br-result', 'Введите число >= 2'); return; }
+    for (let i = 2; i < n; i++) {
+      if (n % i === 0) { show('br-result', 'Первый делитель ' + n + ': ' + i); return; }
+    }
+    show('br-result', n + ' — простое число');
+  }
+
+  function runContinueEven() {
+    const max = parseInt(document.getElementById('br-even').value);
+    if (isNaN(max) || max < 1) { show('br-result', 'Введите число >= 1'); return; }
+    let out = 'Чётные от 1 до ' + max + ':\n';
+    for (let i = 1; i <= max; i++) {
+      if (i % 2 !== 0) continue;
+      out += i + ' ';
+    }
+    show('br-result', out.trim());
+  }
+
+  function runBreakList() {
+    const arr = ['Яблоко', 'Банан', 'СТОП', 'Вишня', 'Манго'];
+    let found = [];
+    for (const item of arr) {
+      if (item === 'СТОП') break;
+      found.push(item);
+    }
+    show('br-result',
+      'Массив: ' + arr.join(', ') +
+      '\nbreak на слове "СТОП"' +
+      '\nПрочитано: ' + found.join(', '));
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Вариант №32 — ЛР №10-12</title>
+
+  <!-- Задание 1: скрипт в Head, работа с объектом Date -->
+  <script>
+    function showMonth() {
+      var d = new Date();
+      var month = d.getMonth() + 1;
+      alert("Номер текущего месяца: " + month);
+    }
+  </script>
+
+  <!-- Задание 4: подключение внешнего .js файла -->
+  <script src="math_func.js"></script>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 860px;
+      margin: 30px auto;
+      padding: 0 20px;
+      background: #f7f7f7;
+      color: #222;
+    }
+    h1 {
+      text-align: center;
+      font-size: 1.2em;
+      margin-bottom: 30px;
+    }
+    .task {
+      background: #fff;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      padding: 18px 22px;
+      margin-bottom: 24px;
+    }
+    .task h2 {
+      font-size: 1em;
+      margin: 0 0 12px 0;
+      color: #333;
+      border-bottom: 1px solid #eee;
+      padding-bottom: 8px;
+    }
+    button {
+      padding: 7px 18px;
+      font-size: 0.95em;
+      cursor: pointer;
+      background: #2d6cdf;
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      margin-top: 8px;
+    }
+    button:hover { background: #1a50b5; }
+    .output {
+      margin-top: 12px;
+      background: #f0f4ff;
+      border: 1px solid #c0d0f0;
+      border-radius: 4px;
+      padding: 10px 14px;
+      font-family: monospace;
+      white-space: pre-wrap;
+      min-height: 24px;
+      font-size: 0.92em;
+    }
+    input[type="number"] {
+      padding: 5px 8px;
+      font-size: 0.95em;
+      width: 100px;
+      border: 1px solid #aaa;
+      border-radius: 4px;
+      margin-right: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Тематический контроль знаний (Защита ЛР №10-12)<br>
+  Вариант №32 — JavaScript</h1>
+
+  <!-- ===== ЗАДАНИЕ 1 ===== -->
+  <div class="task">
+    <h2>Задание 1. Работа с объектом Date</h2>
+    <p>Вывести в диалоговое окно номер текущего месяца.</p>
+    <button onclick="showMonth()">Показать год</button>
+  </div>
+
+  <!-- ===== ЗАДАНИЕ 2 ===== -->
+  <div class="task">
+    <h2>Задание 2. Операторы организации циклов (while)</h2>
+    <p>Вывести Фамилию и Имя <b>n+5</b> раз (n=2, итого 7 раз).</p>
+    <button onclick="runTask2()">Выполнить</button>
+    <div class="output" id="out2"></div>
+  </div>
+
+  <!-- ===== ЗАДАНИЕ 3 ===== -->
+  <div class="task">
+    <h2>Задание 3. Работа с объектом Array</h2>
+    <p>Массив из 7 целых элементов: найти максимум, отсортировать по возрастанию, вывести исходный и изменённый массив.</p>
+    <button onclick="runTask3()">Выполнить</button>
+    <div class="output" id="out3"></div>
+  </div>
+
+  <!-- ===== ЗАДАНИЕ 4 ===== -->
+  <div class="task">
+    <h2>Задание 4. Работа с объектом Math</h2>
+    <p>Вычислить y = |x − 2| / |x − 1| для заданного x.<br>
+    Функция объявлена в внешнем файле <code>math_func.js</code>.</p>
+    <label>Введите x: <input type="number" id="xInput" value="3"></label>
+    <button onclick="runTask4()">Вычислить</button>
+    <div class="output" id="out4"></div>
+  </div>
+
+  <!-- ===== ЗАДАНИЕ 5 ===== -->
+  <div class="task">
+    <h2>Задание 5. Работа со строками STRING</h2>
+    <p>s1 = "Я люблю Беларусь"<br>s2 = "Я учусь в Политехническом колледже"</p>
+    <button onclick="runTask5()">Выполнить</button>
+    <div class="output" id="out5"></div>
+  </div>
+
+  <!-- Задание 2: скрипт в Body -->
+  <script>
+    function runTask2() {
+      var lastName = "Булыга";
+      var firstName = "Алина";
+      var n = 2;
+      var count = n + 5; // 
+      var result = "";
+      var i = 0;
+      while (i < count) {
+        result += (i + 1) + ". " + lastName + " " + firstName + "\n";
+        i++;
+      }
+      document.getElementById("out2").textContent = result;
+    }
+  </script>
+
+  <!-- Задание 3: скрипт в Body -->
+  <script>
+    function runTask3() {
+      var arr = [15, 3, 42, 8, 27, 1, 19];
+      var original = arr.slice();
+
+      // Найти максимальный элемент
+      var max = arr[0];
+      for (var i = 1; i < arr.length; i++) {
+        if (arr[i] > max) max = arr[i];
+      }
+
+      // Отсортировать по возрастанию
+      arr.sort(function(a, b) { return a - b; });
+
+      var out = "Исходный массив:  [" + original.join(", ") + "]\n";
+      out += "Максимальный элемент: " + max + "\n";
+      out += "Изменённый массив: [" + arr.join(", ") + "]";
+      document.getElementById("out3").textContent = out;
+    }
+  </script>
+
+  <!-- Задание 4: скрипт в Body, вызов внешней функции -->
+  <script>
+    function runTask4() {
+      var xVal = parseFloat(document.getElementById("xInput").value);
+      var out = "";
+      try {
+        if (isNaN(xVal)) {
+          throw new Error("Ошибка: введите числовое значение x");
+        }
+        var y = calcY(xVal);
+        out = "x = " + xVal + "\ny = |" + xVal + " − 2| / |" + xVal + " − 1| = " + y;
+      } catch (e) {
+        alert(e.message);
+        out = e.message;
+      }
+      document.getElementById("out4").textContent = out;
+    }
+  </script>
+
+  <!-- Задание 5: скрипт в Body -->
+  <script>
+    function runTask5() {
+      var s1 = "Я люблю Беларусь";
+      var s2 = "Я учусь в Политехническом колледже";
+      var n = 2;
+
+      // 1. Длина строки s2
+      var lenS2 = s2.length;
+
+      // 2. n-й символ строки s1 
+      var idx = (n - 1) % s1.length;
+      var charN = s1[idx];
+      var asciiCode = s1.charCodeAt(idx);
+
+      // 3. Заменить "Беларусь" на "Родно"
+      var s1Modified = s1.replace("Беларусь", "Гродно");
+
+      var out = "s1 = \"" + s1 + "\"\n";
+      out += "s2 = \"" + s2 + "\"\n\n";
+      out += "1. Длина строки s2: " + lenS2 + "\n\n";
+      out += "2. Номер варианта n = " + n + "\n";
+      out += "   Индекс символа: " + idx + "\n";
+      out += "   " + n + "-й символ строки s1: \"" + charN + "\"\n";
+      out += "   ASCII-код символа \"" + charN + "\": " + asciiCode + "\n\n";
+      out += "3. s1 после замены \"Беларусь\" на \"Гродно\":\n";
+      out += "   \"" + s1Modified + "\"";
+
+      document.getElementById("out5").textContent = out;
+    }
+  </script>
+
+</body>
+</html>

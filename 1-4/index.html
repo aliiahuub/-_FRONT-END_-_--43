@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Портфолио-резюме веб-разработчика">
+    <meta name="keywords" content="портфолио, резюме, веб-разработчик, html, верстка">
+    <meta name="author" content="Булыга Алина">
+    <title>Королева политеха</title>
+    
+    <!-- ПОДКЛЮЧЕНИЕ ВНЕШНЕГО CSS -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Внутренняя таблица стилей -->
+    <style>
+        /* Дополнительные стили для проверки */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        /* Стили для таблицы (заменяют устаревшие атрибуты border и cellpadding) */
+        table {
+            border-collapse: collapse;
+            width: 100%;
+        }
+        
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: center;
+        }
+        
+        th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        
+        tr:hover {
+            background-color: #f0f0ff;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>⚡ Булыга Алина</h1>
+        <p><em>Делаю сайтики</em></p>
+        
+        <nav>
+            <ul>
+                <li><a href="#about">Обо мне</a></li>
+                <li><a href="#skills">Навыки</a></li>
+                <li><a href="#media">Моё аудио и видео</a></li>
+                <li><a href="#table">Таблица</a></li>
+                <li><a href="#forms">Авторизация и регистрация</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        
+        <section id="about">
+            <h2>май лайф</h2>
+            <img src="media/myphoto.jpg" alt="Моё фото" width="200" style="border-radius: 50%; border: 4px solid white; box-shadow: 0 5px 15px rgba(0,0,0,0.2);">
+            <p>Привет! Меня зовут <strong>Алина</strong>. Я занимаюсь <em>веб-разработкой</em>. Создаю <u>крутые</u> сайты.</p>
+            <blockquote>
+                <p>«В наши дни люди всему знают цену, но ничего не умеют ценить», — Джон Фаулз, «Дэниел Мартин».</p>
+            </blockquote>
+        </section>
+
+        <section id="skills">
+            <h2>Навыки и хобби</h2>
+            <h3>Мои навыки:</h3>
+            <ul>
+                <li>HTML5</li>
+                <li>C#</li>
+                <li>C++</li>
+            </ul>
+            <h3>Мои хобби:</h3>
+            <dl>
+                <dt>Чтение</dt>
+                <dd>Люблю научную фантастику</dd>
+                <dt>Спорт</dt>
+                <dd>Бег по утрам</dd>
+            </dl>
+        </section>
+
+        <section id="media">
+            <h2>Моё любимое аудио и видео</h2>
+            <h3>🎵 Любимый трек</h3>
+            <audio controls>
+                <source src="media/song.mp3" type="audio/mpeg">
+                Ваш браузер не поддерживает аудио.
+            </audio>
+            <h3>🐱 Видео с милыми котятами</h3>
+            <video controls width="500">
+                <source src="media/kittens.mp4" type="video/mp4">
+                Ваш браузер не поддерживает видео.
+            </video>
+            <p><em>Наслаждайтесь этими маленькими пушистиками! 🐾</em></p>
+        </section>
+
+        <section id="table">
+            <h2>График работы над проектами</h2>
+            
+            <!-- Убраны устаревшие атрибуты border="1" и cellpadding="5" -->
+            <table class="schedule-table">
+                <caption>Таблица занятости (с объединением ячеек)</caption>
+                
+                <thead>
+                    <tr>
+                        <th>Проект</th>
+                        <th>Понедельник</th>
+                        <th>Вторник</th>
+                        <th>Среда</th>
+                    </tr>
+                </thead>
+                
+                <tbody>
+                    <!-- Первый проект с объединением по вертикали -->
+                    <tr>
+                        <td rowspan="2">Сайт-портфолио</td>
+                        <td>Верстка</td>
+                        <td>Верстка</td>
+                        <td>Верстка</td>
+                    </tr>
+                    <tr>
+                        <td colspan="3">Тестирование и сдача</td>
+                    </tr>
+                    
+                    <!-- Второй проект -->
+                    <tr>
+                        <td>Интернет-магазин</td>
+                        <td>Анализ</td>
+                        <td>Прототип</td>
+                        <td>Дизайн</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="forms">
+            <h2>Формы для пользователей</h2>
+            
+            <div class="form-container">
+                <h3>📝 Анкета для обратной связи</h3>
+                <form action="#" method="post">
+                    <label for="name">Ваше имя:</label><br>
+                    <input type="text" id="name" name="name" placeholder="....." required><br><br>
+                    <label for="email">Ваш email:</label><br>
+                    <input type="email" id="email" name="email" placeholder="....." required><br><br>
+                    <label for="topic">Тема обращения:</label><br>
+                    <select id="topic" name="topic">
+                        <option value="work">Предложение о работе</option>
+                        <option value="question">Вопрос</option>
+                        <option value="other">Другое</option>
+                    </select><br><br>
+                    <span>Как вы узнали обо мне?</span><br>
+                    <input type="radio" id="source_social" name="source" value="social">
+                    <label for="source_social">Социальные сети</label><br>
+                    <input type="radio" id="source_friend" name="source" value="friend">
+                    <label for="source_friend">От друзей</label><br>
+                    <input type="radio" id="source_other" name="source" value="other">
+                    <label for="source_other">Другое</label><br><br>
+                    <label for="message">Ваше сообщение:</label><br>
+                    <textarea id="message" name="message" rows="4" cols="40"></textarea><br><br>
+                    <button type="submit">Отправить</button>
+                    <button type="reset">Очистить</button>
+                </form>
+            </div>
+            
+            <div class="form-container">
+                <h3>🔐 Авторизация</h3>
+                <p>Войдите в свой аккаунт</p>
+                <form action="#" method="post">
+                    <label for="login">Логин или email:</label><br>
+                    <input type="text" id="login" name="login" placeholder="....." required><br><br>
+                    <label for="password">Пароль:</label><br>
+                    <input type="password" id="password" name="password" placeholder="Введите пароль" required><br><br>
+                    <input type="checkbox" id="remember" name="remember" value="yes">
+                    <label for="remember">Запомнить меня</label><br><br>
+                    <p><a href="#">Забыли пароль?</a></p>
+                    <button type="submit">Войти</button>
+                    <button type="reset">Очистить</button>
+                </form>
+            </div>
+            
+            <div class="form-container">
+                <h3>📋 Регистрация нового пользователя</h3>
+                <p>Создайте аккаунт для доступа к дополнительным возможностям</p>
+                <form action="#" method="post">
+                    <label for="reg_name">Имя пользователя:</label><br>
+                    <input type="text" id="reg_name" name="reg_name" placeholder="...." required><br><br>
+                    <label for="reg_email">Email:</label><br>
+                    <input type="email" id="reg_email" name="reg_email" placeholder="....." required><br><br>
+                    <label for="reg_password">Пароль:</label><br>
+                    <input type="password" id="reg_password" name="reg_password" placeholder="Придумайте пароль" required><br><br>
+                    <label for="reg_password_confirm">Подтверждение пароля:</label><br>
+                    <input type="password" id="reg_password_confirm" name="reg_password_confirm" placeholder="Повторите пароль" required><br><br>
+                    <label for="birthdate">Дата рождения:</label><br>
+                    <input type="date" id="birthdate" name="birthdate"><br><br>
+                    <span>Пол:</span><br>
+                    <input type="radio" id="gender_male" name="gender" value="male">
+                    <label for="gender_male">Мужской</label><br>
+                    <input type="radio" id="gender_female" name="gender" value="female">
+                    <label for="gender_female">Женский</label><br>
+                    <input type="radio" id="gender_other" name="gender" value="other">
+                    <label for="gender_other">Другой</label><br><br>
+                    <label for="country">Страна:</label><br>
+                    <select id="country" name="country">
+                        <option value="ru">Россия</option>
+                        <option value="by">Беларусь</option>
+                        <option value="kz">Казахстан</option>
+                        <option value="other">Другая</option>
+                    </select><br><br>
+                    <input type="checkbox" id="agree" name="agree" value="yes" required>
+                    <label for="agree">Я согласен с <a href="#">условиями использования</a> и <a href="#">политикой конфиденциальности</a></label><br><br>
+                    <input type="checkbox" id="newsletter" name="newsletter" value="yes">
+                    <label for="newsletter">Подписаться на новости</label><br><br>
+                    <button type="submit">Зарегистрироваться</button>
+                    <button type="reset">Очистить форму</button>
+                </form>
+                <p>Уже есть аккаунт? <a href="#forms">Войдите</a></p>
+            </div>
+        </section>
+        
+    </main>
+
+    <footer>
+        <hr>
+        <p>© 2026 Королева Политеха</p>
+        <p><a href="mailto:alynabulyga2805@gmail.com">Ищу своего принца! Початимся?</a></p>
+        <p><a href="https://validator.w3.org/" target="_blank">Валидатор W3C</a></p>
+    </footer>
+
+</body>
+</html>

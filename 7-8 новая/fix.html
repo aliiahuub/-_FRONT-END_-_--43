@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Grid</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="fix.css">
+</head>
+
+<body>
+
+  <header class="header">
+
+    <div class="logo">LOGO</div>
+
+    <nav class="nav">
+      <a href="#">Главная</a>
+      <a href="#">Каталог</a>
+      <a href="#">Контакты</a>
+      <a href="#">О нас</a>
+    </nav>
+
+    <div class="burger" id="burger">☰</div>
+
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#">Главная</a>
+    <a href="#">Каталог</a>
+    <a href="#">Контакты</a>
+    <a href="#">О нас</a>
+  </div>
+
+  <div class="grid-fluid">
+
+    <div class="item item1">
+      <h2>Добро пожаловать!</h2>
+      <p>Это адаптивная сетка, выполненная Булыга Алиной.</p>
+    </div>
+
+    <div class="item">2</div>
+
+    <div class="item">3</div>
+
+    <div class="item item4">4</div>
+
+    <div class="item">5</div>
+
+    <div class="item item6 modal-form-card">
+      <h2 class="modal-title">ЗАКАЗАТЬ ЗВОНОК</h2>
+
+      <p class="modal-subtitle">
+        Укажите ваши контактные данные и мы свяжемся с вами в ближайшее время
+      </p>
+
+      <div class="form-group">
+        <label class="label">Ваше имя</label>
+        <input type="text" class="input" placeholder="Иван Иванович">
+      </div>
+
+      <div class="form-group">
+        <label class="label">Номер телефона</label>
+        <div class="phone-wrapper">
+          <span class="phone-prefix">+7</span>
+          <input type="tel" class="input phone-input" placeholder="(999) 000-00-00">
+        </div>
+      </div>
+
+      <label class="checkbox">
+        <input type="checkbox">
+        <span>Я даю согласие на обработку персональных данных</span>
+      </label>
+
+      <button class="btn-submit">ЗАКАЗАТЬ ЗВОНОК</button>
+    </div>
+
+    <div class="item item7 product-card">
+      <div class="favorite-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="1.5">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+      </div>
+
+      <img src="bed.jpg" class="bed-img product-img">
+      
+      <div class="product-content">
+        <h3 class="product-title">Кровать Льери 160 Velvet Sand</h3>
+        
+        <div class="price-row">
+          <span class="price-new">1326 руб.</span>
+          <span class="price-old">1489 руб.</span>
+          <span class="discount">-10%</span>
+        </div>
+
+        <div class="spec-section">
+          <h4 class="spec-title">Размеры</h4>
+          <div class="grid-table triple">
+            <div class="grid-col"><span class="grid-label">Длина</span><span class="grid-value">225 см</span></div>
+            <div class="grid-sep">x</div>
+            <div class="grid-col"><span class="grid-label">Ширина</span><span class="grid-value">179 см</span></div>
+            <div class="grid-sep">x</div>
+            <div class="grid-col"><span class="grid-label">Высота</span><span class="grid-value">112 см</span></div>
+          </div>
+        </div>
+
+        <div class="spec-section">
+          <h4 class="spec-title">Спальное место</h4>
+          <div class="grid-table double">
+            <div class="grid-col"><span class="grid-label">Длина</span><span class="grid-value">200 см</span></div>
+            <div class="grid-sep">x</div>
+            <div class="grid-col"><span class="grid-label">Ширина</span><span class="grid-value">160 см</span></div>
+          </div>
+        </div>
+
+        <button class="btn-buy">В корзину</button>
+        <a href="#" class="more">Подробнее о товаре</a>
+      </div>
+    </div>
+
+  </div>
+
+  <footer class="footer">
+    Разработчик: Булыга Алина
+  </footer>
+
+  <script>
+    const burger = document.getElementById("burger");
+    const mobileMenu = document.getElementById("mobileMenu");
+
+    burger.onclick = () => {
+      mobileMenu.classList.toggle("open");
+    };
+  </script>
+
+</body>
+</html>

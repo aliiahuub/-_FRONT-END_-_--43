@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Окно Подтверждения</title>
+    
+    <script type="text/javascript">
+  
+
+    //Подтверждение перед отправкой формы
+    function submitOrder(total) {
+        const ok = confirm(`Оплатить заказ на ${total} ₽?`);
+        if (ok) {
+            alert('Заказ успешно оплачен!');
+        } else {
+            alert('Оплата отменена');
+        }
+        return ok;  // возвращает true или false
+    }
+    </script>
+</head>
+<body>
+
+    <h2>Демонстрация работы диалоговых окон confirm()</h2>
+    
+    <button onclick="submitOrder(1500)">Оплатить заказ (1500 ₽)</button>
+
+</body>
+</html>

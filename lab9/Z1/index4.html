@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Способ 4 — назначение через свойство обработчика</title>
+</head>
+<body>
+
+  <button id="btn1">Цвет фона</button>
+  <button id="btn2">Размер текста</button>
+  <p id="demo">Текст для экспериментов</p>
+
+  <script>
+    const btn1 = document.getElementById('btn1');
+    const btn2 = document.getElementById('btn2');
+    const demo = document.getElementById('demo');
+
+    // Назначение через свойство .onclick
+    btn1.onclick = function() {
+      const colors = ['#ffd6d6', '#d6ffd6', '#d6d6ff'];
+      const i = Math.floor(Math.random() * colors.length);
+      document.body.style.backgroundColor = colors[i];
+    };
+
+    // .onmouseover / .onmouseout через свойство
+    btn2.onclick = function() {
+      const sizes = ['14px', '18px', '24px', '32px'];
+      const i = Math.floor(Math.random() * sizes.length);
+      demo.style.fontSize = sizes[i];
+    };
+
+    demo.onmouseover = function() {
+      this.style.fontWeight = 'bold';
+    };
+    demo.onmouseout = function() {
+      this.style.fontWeight = 'normal';
+    };
+  </script>
+</body>
+</html>

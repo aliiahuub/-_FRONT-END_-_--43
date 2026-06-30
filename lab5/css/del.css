@@ -1,0 +1,67 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: system-ui, sans-serif;
+    background: #eef2f7;
+    padding: 40px 0;
+}
+
+/* ===== ШАПКА / ПОДВАЛ ===== */
+.header,
+.footer {
+    width: 1200px;
+    height: 120px;
+    margin: 0 auto 30px auto;
+    background: #bcd4ff;
+    border: 1px solid #6a8bbd;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-size: 32px;
+    font-weight: 600;
+}
+
+/* ===== ФИКСИРОВАННАЯ СЕТКА ===== */
+.grid-fixed {
+    width: 1200px;                 /* фиксированная ширина */
+    margin: 0 auto;                /* центрируем */
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between; /* равномерное распределение */
+    row-gap: 20px;                 /* вертикальные отступы */
+}
+.item.big {
+    width: 400px;     /* шире обычных */
+    height: 200px;    /* выше обычных */
+    background: #9ec5ff;
+    border: 2px solid #4a6fa5;
+}
+
+
+/* ===== ЭЛЕМЕНТЫ ===== */
+.item {
+    width: 280px;                  /* 4 колонки по 280px = 1120px */
+    height: 150px;
+    background: #cfe3ff;
+    border: 1px solid #6a8bbd;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-size: 28px;
+    font-weight: 600;
+}
+
+/* ===== БЛОК НА ВСЮ ШИРИНУ ===== */
+.full {
+    width: 100%;                   /* занимает всю строку */
+    height: 180px;
+    background: #a8c8ff;
+}

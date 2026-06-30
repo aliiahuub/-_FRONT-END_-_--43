@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Примеры работы с prompt()</title>
+    
+    <script type="text/javascript">
+    // 1. Приветствие по имени (оформили в функцию, чтобы не спамить при загрузке)
+    function askName() {
+        let name = window.prompt('Как вас зовут?', 'Гость');
+        if (name !== null) {
+            alert(`Привет, ${name}!`);
+        }
+    }
+    </script>
+</head>
+<body>
+
+    <h2>Демонстрация работы с окнами ввода prompt()</h2>
+    
+    <button onclick="askName()">Спросить имя</button>
+    <br><br>
+    
+</body>
+</html>

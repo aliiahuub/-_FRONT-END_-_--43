@@ -1,0 +1,119 @@
+/* ====== ЗАТЕМНЕНИЕ ФОНА ====== */
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.55);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Arial, sans-serif;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+/* ====== МОДАЛЬНОЕ ОКНО ====== */
+.modal {
+  width: 40vw;          /* ← РЕЗИНОВАЯ ШИРИНА ОТ ЭКРАНА */
+  max-width: 420px;     /* ← НО НЕ БОЛЬШЕ МАКЕТА */
+  min-width: 280px;     /* ← ЧТОБЫ НЕ СЛОМАТЬСЯ НА ТЕЛЕФОНЕ */
+
+  background: #7B4BFF;
+  padding: 40px 35px;
+  border-radius: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  color: white;
+  box-sizing: border-box;
+}
+
+/* Заголовок */
+.modal-title {
+  font-size: 26px;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: -10px;
+}
+
+/* Подзаголовок */
+.modal-subtitle {
+  font-size: 15px;
+  text-align: center;
+  opacity: 0.9;
+  line-height: 1.4;
+}
+
+/* Поля */
+.input {
+  width: 100%;
+  padding: 14px 16px;
+  border: none;
+  border-radius: 10px;
+  background: white;
+  font-size: 15px;
+  color: #333;
+  box-sizing: border-box;
+}
+
+/* Телефон */
+.phone-wrapper {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.phone-prefix {
+  padding: 14px 18px;
+  background: white;
+  border-radius: 10px;
+  color: #333;
+  font-size: 15px;
+}
+
+/* Чекбокс */
+.checkbox {
+  display: flex;
+  gap: 10px;
+  font-size: 13px;
+  align-items: flex-start;
+  line-height: 1.3;
+}
+
+/* Кнопка */
+.btn {
+  padding: 16px;
+  background: white;
+  color: #7B4BFF;
+  border: none;
+  border-radius: 12px;
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+/* ===== АДАПТИВНОСТЬ ===== */
+
+/* Планшет */
+@media (max-width: 900px) {
+  .modal {
+    width: 55vw;   /* ← шире */
+  }
+}
+
+/* Маленький планшет */
+@media (max-width: 600px) {
+  .modal {
+    width: 75vw;   /* ← ещё шире */
+    padding: 30px 25px;
+  }
+}
+
+/* Телефон */
+@media (max-width: 400px) {
+  .modal {
+    width: 90vw;   /* ← почти на весь экран */
+    padding: 25px 20px;
+  }
+}
